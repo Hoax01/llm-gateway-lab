@@ -1,0 +1,89 @@
+{
+  "strategies": {
+    "small": {
+      "n": 40,
+      "accuracy": 0.0,
+      "mean_ms": 3057.7019850003126,
+      "median_ms": 3291.002500016475,
+      "p95_ms": 3639.4032000098377,
+      "mean_input_tokens": 103.725,
+      "mean_output_tokens": 18.125,
+      "large_fraction": 0.0
+    },
+    "large": {
+      "n": 40,
+      "accuracy": 0.15,
+      "mean_ms": 2851.1910024957615,
+      "median_ms": 2659.2510999907972,
+      "p95_ms": 3793.1328999984544,
+      "mean_input_tokens": 103.725,
+      "mean_output_tokens": 3.575,
+      "large_fraction": 1.0
+    },
+    "routed": {
+      "n": 40,
+      "accuracy": 0.125,
+      "mean_ms": 2956.434462499601,
+      "median_ms": 2771.203950018389,
+      "p95_ms": 3502.15479999315,
+      "mean_input_tokens": 103.725,
+      "mean_output_tokens": 5.5,
+      "large_fraction": 0.875
+    }
+  },
+  "routed_minus_large_accuracy": {
+    "difference": -0.025,
+    "ci95": [
+      -0.075,
+      0
+    ]
+  },
+  "routed_minus_small_accuracy": {
+    "difference": 0.125,
+    "ci95": [
+      0.025,
+      0.225
+    ]
+  },
+  "oracle": {
+    "oracle_accuracy": 0.15,
+    "small_only_correct": 0,
+    "large_only_correct": 6,
+    "both_correct": 0,
+    "both_wrong": 34
+  },
+  "categories": {
+    "gsm8k": {
+      "small": {
+        "n": 40,
+        "accuracy": 0.0,
+        "mean_ms": 3057.7019850003126,
+        "median_ms": 3291.002500016475,
+        "p95_ms": 3639.4032000098377,
+        "mean_input_tokens": 103.725,
+        "mean_output_tokens": 18.125,
+        "large_fraction": 0.0
+      },
+      "large": {
+        "n": 40,
+        "accuracy": 0.15,
+        "mean_ms": 2851.1910024957615,
+        "median_ms": 2659.2510999907972,
+        "p95_ms": 3793.1328999984544,
+        "mean_input_tokens": 103.725,
+        "mean_output_tokens": 3.575,
+        "large_fraction": 1.0
+      },
+      "routed": {
+        "n": 40,
+        "accuracy": 0.125,
+        "mean_ms": 2956.434462499601,
+        "median_ms": 2771.203950018389,
+        "p95_ms": 3502.15479999315,
+        "mean_input_tokens": 103.725,
+        "mean_output_tokens": 5.5,
+        "large_fraction": 0.875
+      }
+    }
+  }
+}

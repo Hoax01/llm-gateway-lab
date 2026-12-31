@@ -1,0 +1,36 @@
+{"id": "q014", "category": "two_step", "prompt": "Start with 5, multiply by 17, then subtract 21. What remains? Reply with only the integer.", "answer": "64"}
+{"id": "q031", "category": "three_step", "prompt": "Start with 7, multiply by 27, then subtract 27, then divide by 9 using floor division. What remains? Reply with only the integer.", "answer": "18"}
+{"id": "q030", "category": "two_step", "prompt": "Start with 12, multiply by 13, then subtract 30. What remains? Reply with only the integer.", "answer": "126"}
+{"id": "q034", "category": "two_step", "prompt": "Start with 21, multiply by 30, then subtract 13. What remains? Reply with only the integer.", "answer": "617"}
+{"id": "q013", "category": "multiplication", "prompt": "What is 26 times 15? Reply with only the integer.", "answer": "390"}
+{"id": "q027", "category": "three_step", "prompt": "Start with 30, multiply by 28, then subtract 26, then divide by 5 using floor division. What remains? Reply with only the integer.", "answer": "162"}
+{"id": "q008", "category": "addition", "prompt": "What is 12 + 16? Reply with only the integer.", "answer": "28"}
+{"id": "q002", "category": "two_step", "prompt": "Start with 9, multiply by 8, then subtract 30. What remains? Reply with only the integer.", "answer": "42"}
+{"id": "q021", "category": "multiplication", "prompt": "What is 23 times 6? Reply with only the integer.", "answer": "138"}
+{"id": "q020", "category": "addition", "prompt": "What is 27 + 20? Reply with only the integer.", "answer": "47"}
+{"id": "q026", "category": "two_step", "prompt": "Start with 11, multiply by 18, then subtract 19. What remains? Reply with only the integer.", "answer": "179"}
+{"id": "q001", "category": "multiplication", "prompt": "What is 18 times 17? Reply with only the integer.", "answer": "306"}
+{"id": "q025", "category": "multiplication", "prompt": "What is 32 times 12? Reply with only the integer.", "answer": "384"}
+{"id": "q018", "category": "two_step", "prompt": "Start with 16, multiply by 20, then subtract 7. What remains? Reply with only the integer.", "answer": "313"}
+{"id": "q022", "category": "two_step", "prompt": "Start with 5, multiply by 23, then subtract 28. What remains? Reply with only the integer.", "answer": "87"}
+{"id": "q007", "category": "three_step", "prompt": "Start with 13, multiply by 30, then subtract 24, then divide by 6 using floor division. What remains? Reply with only the integer.", "answer": "61"}
+{"id": "q009", "category": "multiplication", "prompt": "What is 9 times 8? Reply with only the integer.", "answer": "72"}
+{"id": "q029", "category": "multiplication", "prompt": "What is 8 times 6? Reply with only the integer.", "answer": "48"}
+{"id": "q003", "category": "three_step", "prompt": "Start with 5, multiply by 4, then subtract 8, then divide by 5 using floor division. What remains? Reply with only the integer.", "answer": "2"}
+{"id": "q023", "category": "three_step", "prompt": "Start with 20, multiply by 7, then subtract 16, then divide by 7 using floor division. What remains? Reply with only the integer.", "answer": "17"}
+{"id": "q015", "category": "three_step", "prompt": "Start with 8, multiply by 17, then subtract 9, then divide by 8 using floor division. What remains? Reply with only the integer.", "answer": "15"}
+{"id": "q010", "category": "two_step", "prompt": "Start with 9, multiply by 25, then subtract 25. What remains? Reply with only the integer.", "answer": "200"}
+{"id": "q033", "category": "multiplication", "prompt": "What is 20 times 24? Reply with only the integer.", "answer": "480"}
+{"id": "q000", "category": "addition", "prompt": "What is 10 + 4? Reply with only the integer.", "answer": "14"}
+{"id": "q016", "category": "addition", "prompt": "What is 20 + 32? Reply with only the integer.", "answer": "52"}
+{"id": "q028", "category": "addition", "prompt": "What is 11 + 35? Reply with only the integer.", "answer": "46"}
+{"id": "q017", "category": "multiplication", "prompt": "What is 13 times 26? Reply with only the integer.", "answer": "338"}
+{"id": "q005", "category": "multiplication", "prompt": "What is 15 times 29? Reply with only the integer.", "answer": "435"}
+{"id": "q024", "category": "addition", "prompt": "What is 16 + 34? Reply with only the integer.", "answer": "50"}
+{"id": "q011", "category": "three_step", "prompt": "Start with 19, multiply by 5, then subtract 32, then divide by 3 using floor division. What remains? Reply with only the integer.", "answer": "21"}
+{"id": "q004", "category": "addition", "prompt": "What is 17 + 35? Reply with only the integer.", "answer": "52"}
+{"id": "q012", "category": "addition", "prompt": "What is 27 + 8? Reply with only the integer.", "answer": "35"}
+{"id": "q035", "category": "three_step", "prompt": "Start with 32, multiply by 3, then subtract 19, then divide by 4 using floor division. What remains? Reply with only the integer.", "answer": "19"}
+{"id": "q019", "category": "three_step", "prompt": "Start with 13, multiply by 18, then subtract 13, then divide by 9 using floor division. What remains? Reply with only the integer.", "answer": "24"}
+{"id": "q006", "category": "two_step", "prompt": "Start with 31, multiply by 20, then subtract 3. What remains? Reply with only the integer.", "answer": "617"}
+{"id": "q032", "category": "addition", "prompt": "What is 19 + 3? Reply with only the integer.", "answer": "22"}

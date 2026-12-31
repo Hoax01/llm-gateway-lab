@@ -1,0 +1,32 @@
+{
+  "small": {
+    "n": 32,
+    "accuracy": 0.0625,
+    "mean_ms": 889.9846187496223,
+    "median_ms": 833.9580499887234,
+    "p95_ms": 1248.8633000175469,
+    "mean_input_tokens": 96.53125,
+    "mean_output_tokens": 3.15625,
+    "large_fraction": 0.0
+  },
+  "large": {
+    "n": 32,
+    "accuracy": 0.125,
+    "mean_ms": 2559.924909376605,
+    "median_ms": 2385.471450004843,
+    "p95_ms": 3290.6100999971386,
+    "mean_input_tokens": 96.53125,
+    "mean_output_tokens": 3,
+    "large_fraction": 1.0
+  },
+  "routed": {
+    "n": 32,
+    "accuracy": 0.09375,
+    "mean_ms": 2429.5347749975917,
+    "median_ms": 2578.9714499987895,
+    "p95_ms": 3980.8309999934863,
+    "mean_input_tokens": 96.53125,
+    "mean_output_tokens": 3.03125,
+    "large_fraction": 0.8125
+  }
+}
