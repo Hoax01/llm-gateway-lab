@@ -1,0 +1,347 @@
+{
+  "method": "Train-only fit and cutoff; fixed validation and test splits",
+  "limitations": "Constrained numeric or A-D decoding, English benchmark tasks, single CPU timing per model and case. Latencies are selected recorded times, excluding routing and HTTP. Oracle uses labels. Test is disjoint by normalized prompt, not necessarily by semantic content.",
+  "split_counts": {
+    "train": 240,
+    "validation": 60,
+    "test": 120
+  },
+  "train_large_only": 76,
+  "validation": {
+    "strategies": {
+      "small": {
+        "n": 60,
+        "correct": 14,
+        "accuracy": 0.23333333333333334,
+        "large_fraction": 0,
+        "mean_selected_latency_ms": 820.2779499998845,
+        "p95_selected_latency_ms": 1230.633499999385
+      },
+      "large": {
+        "n": 60,
+        "correct": 35,
+        "accuracy": 0.5833333333333334,
+        "large_fraction": 1,
+        "mean_selected_latency_ms": 2641.2797966666403,
+        "p95_selected_latency_ms": 4122.964299998785
+      },
+      "rule": {
+        "n": 60,
+        "correct": 31,
+        "accuracy": 0.5166666666666667,
+        "large_fraction": 0.8666666666666667,
+        "mean_selected_latency_ms": 2497.0023799999885,
+        "p95_selected_latency_ms": 4122.964299998785
+      },
+      "learned": {
+        "n": 60,
+        "correct": 18,
+        "accuracy": 0.3,
+        "large_fraction": 0.2833333333333333,
+        "mean_selected_latency_ms": 1577.5139283331555,
+        "p95_selected_latency_ms": 4122.964299998785
+      },
+      "oracle": {
+        "n": 60,
+        "correct": 39,
+        "accuracy": 0.65,
+        "large_fraction": 0.4166666666666667,
+        "mean_selected_latency_ms": 1531.2357483331955,
+        "p95_selected_latency_ms": 3796.8911999996635
+      }
+    },
+    "paired_accuracy_differences": {
+      "learned_minus_small": {
+        "accuracy_difference": 0.06666666666666667,
+        "paired_bootstrap_ci95": [
+          -0.03333333333333333,
+          0.16666666666666666
+        ]
+      },
+      "learned_minus_large": {
+        "accuracy_difference": -0.2833333333333333,
+        "paired_bootstrap_ci95": [
+          -0.4166666666666667,
+          -0.16666666666666666
+        ]
+      },
+      "learned_minus_rule": {
+        "accuracy_difference": -0.21666666666666667,
+        "paired_bootstrap_ci95": [
+          -0.3333333333333333,
+          -0.11666666666666667
+        ]
+      }
+    }
+  },
+  "test": {
+    "strategies": {
+      "small": {
+        "n": 120,
+        "correct": 20,
+        "accuracy": 0.16666666666666666,
+        "large_fraction": 0,
+        "mean_selected_latency_ms": 721.5814008332624,
+        "p95_selected_latency_ms": 1202.255199999854
+      },
+      "large": {
+        "n": 120,
+        "correct": 60,
+        "accuracy": 0.5,
+        "large_fraction": 1,
+        "mean_selected_latency_ms": 2321.2501724999584,
+        "p95_selected_latency_ms": 3764.2601000006835
+      },
+      "rule": {
+        "n": 120,
+        "correct": 55,
+        "accuracy": 0.4583333333333333,
+        "large_fraction": 0.9,
+        "mean_selected_latency_ms": 2197.8703474999597,
+        "p95_selected_latency_ms": 3764.2601000006835
+      },
+      "learned": {
+        "n": 120,
+        "correct": 28,
+        "accuracy": 0.23333333333333334,
+        "large_fraction": 0.10833333333333334,
+        "mean_selected_latency_ms": 969.6282699999605,
+        "p95_selected_latency_ms": 3677.17409999932
+      },
+      "oracle": {
+        "n": 120,
+        "correct": 64,
+        "accuracy": 0.5333333333333333,
+        "large_fraction": 0.36666666666666664,
+        "mean_selected_latency_ms": 1268.0707983333075,
+        "p95_selected_latency_ms": 2472.537600000578
+      }
+    },
+    "paired_accuracy_differences": {
+      "learned_minus_small": {
+        "accuracy_difference": 0.06666666666666667,
+        "paired_bootstrap_ci95": [
+          0.025,
+          0.11666666666666667
+        ]
+      },
+      "learned_minus_large": {
+        "accuracy_difference": -0.26666666666666666,
+        "paired_bootstrap_ci95": [
+          -0.35833333333333334,
+          -0.18333333333333332
+        ]
+      },
+      "learned_minus_rule": {
+        "accuracy_difference": -0.225,
+        "paired_bootstrap_ci95": [
+          -0.31666666666666665,
+          -0.14166666666666666
+        ]
+      }
+    }
+  },
+  "test_by_domain": {
+    "math": {
+      "strategies": {
+        "small": {
+          "n": 40,
+          "correct": 0,
+          "accuracy": 0,
+          "large_fraction": 0,
+          "mean_selected_latency_ms": 897.6857674999792,
+          "p95_selected_latency_ms": 1202.255199999854
+        },
+        "large": {
+          "n": 40,
+          "correct": 2,
+          "accuracy": 0.05,
+          "large_fraction": 1,
+          "mean_selected_latency_ms": 2617.738979999831,
+          "p95_selected_latency_ms": 3549.57000000104
+        },
+        "rule": {
+          "n": 40,
+          "correct": 1,
+          "accuracy": 0.025,
+          "large_fraction": 0.85,
+          "mean_selected_latency_ms": 2405.4697449998457,
+          "p95_selected_latency_ms": 3549.57000000104
+        },
+        "learned": {
+          "n": 40,
+          "correct": 0,
+          "accuracy": 0,
+          "large_fraction": 0,
+          "mean_selected_latency_ms": 897.6857674999792,
+          "p95_selected_latency_ms": 1202.255199999854
+        },
+        "oracle": {
+          "n": 40,
+          "correct": 2,
+          "accuracy": 0.05,
+          "large_fraction": 0.05,
+          "mean_selected_latency_ms": 980.6369699999323,
+          "p95_selected_latency_ms": 1335.1253000000725
+        }
+      },
+      "paired_accuracy_differences": {
+        "learned_minus_small": {
+          "accuracy_difference": 0,
+          "paired_bootstrap_ci95": [
+            0,
+            0
+          ]
+        },
+        "learned_minus_large": {
+          "accuracy_difference": -0.05,
+          "paired_bootstrap_ci95": [
+            -0.125,
+            0
+          ]
+        },
+        "learned_minus_rule": {
+          "accuracy_difference": -0.025,
+          "paired_bootstrap_ci95": [
+            -0.075,
+            0
+          ]
+        }
+      }
+    },
+    "science": {
+      "strategies": {
+        "small": {
+          "n": 40,
+          "correct": 12,
+          "accuracy": 0.3,
+          "large_fraction": 0,
+          "mean_selected_latency_ms": 556.0453724999661,
+          "p95_selected_latency_ms": 760.067600000184
+        },
+        "large": {
+          "n": 40,
+          "correct": 29,
+          "accuracy": 0.725,
+          "large_fraction": 1,
+          "mean_selected_latency_ms": 1830.5489674999535,
+          "p95_selected_latency_ms": 2472.537600000578
+        },
+        "rule": {
+          "n": 40,
+          "correct": 25,
+          "accuracy": 0.625,
+          "large_fraction": 0.85,
+          "mean_selected_latency_ms": 1672.6787274999424,
+          "p95_selected_latency_ms": 2472.537600000578
+        },
+        "learned": {
+          "n": 40,
+          "correct": 13,
+          "accuracy": 0.325,
+          "large_fraction": 0.025,
+          "mean_selected_latency_ms": 596.0572149999734,
+          "p95_selected_latency_ms": 760.067600000184
+        },
+        "oracle": {
+          "n": 40,
+          "correct": 32,
+          "accuracy": 0.8,
+          "large_fraction": 0.5,
+          "mean_selected_latency_ms": 1183.6924625001302,
+          "p95_selected_latency_ms": 2130.333099999916
+        }
+      },
+      "paired_accuracy_differences": {
+        "learned_minus_small": {
+          "accuracy_difference": 0.025,
+          "paired_bootstrap_ci95": [
+            0,
+            0.075
+          ]
+        },
+        "learned_minus_large": {
+          "accuracy_difference": -0.4,
+          "paired_bootstrap_ci95": [
+            -0.6,
+            -0.2
+          ]
+        },
+        "learned_minus_rule": {
+          "accuracy_difference": -0.3,
+          "paired_bootstrap_ci95": [
+            -0.5,
+            -0.1
+          ]
+        }
+      }
+    },
+    "commonsense": {
+      "strategies": {
+        "small": {
+          "n": 40,
+          "correct": 8,
+          "accuracy": 0.2,
+          "large_fraction": 0,
+          "mean_selected_latency_ms": 711.0130624998419,
+          "p95_selected_latency_ms": 1306.1024000016914
+        },
+        "large": {
+          "n": 40,
+          "correct": 29,
+          "accuracy": 0.725,
+          "large_fraction": 1,
+          "mean_selected_latency_ms": 2515.4625700000906,
+          "p95_selected_latency_ms": 4447.104499999114
+        },
+        "rule": {
+          "n": 40,
+          "correct": 29,
+          "accuracy": 0.725,
+          "large_fraction": 1,
+          "mean_selected_latency_ms": 2515.4625700000906,
+          "p95_selected_latency_ms": 4447.104499999114
+        },
+        "learned": {
+          "n": 40,
+          "correct": 15,
+          "accuracy": 0.375,
+          "large_fraction": 0.3,
+          "mean_selected_latency_ms": 1415.1418274999287,
+          "p95_selected_latency_ms": 4447.104499999114
+        },
+        "oracle": {
+          "n": 40,
+          "correct": 30,
+          "accuracy": 0.75,
+          "large_fraction": 0.55,
+          "mean_selected_latency_ms": 1639.8829624998598,
+          "p95_selected_latency_ms": 3764.2601000006835
+        }
+      },
+      "paired_accuracy_differences": {
+        "learned_minus_small": {
+          "accuracy_difference": 0.175,
+          "paired_bootstrap_ci95": [
+            0.075,
+            0.3
+          ]
+        },
+        "learned_minus_large": {
+          "accuracy_difference": -0.35,
+          "paired_bootstrap_ci95": [
+            -0.525,
+            -0.175
+          ]
+        },
+        "learned_minus_rule": {
+          "accuracy_difference": -0.35,
+          "paired_bootstrap_ci95": [
+            -0.525,
+            -0.175
+          ]
+        }
+      }
+    }
+  }
+}

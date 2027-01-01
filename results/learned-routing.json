@@ -1,0 +1,87 @@
+{
+  "method": "Fixed seeded split stratified by large-only correctness; offline selection from paired recorded outputs",
+  "limitations": "Small exploratory sample; latency is selected recorded provider time, excluding routing and HTTP overhead. Oracle uses answers and cannot be deployed.",
+  "seed": 2027,
+  "train_ids": [
+    "gsm0029",
+    "gsm0159",
+    "gsm0166",
+    "gsm0229",
+    "gsm0344",
+    "gsm0384",
+    "gsm0460",
+    "gsm0478",
+    "gsm0534",
+    "gsm0535",
+    "gsm0606",
+    "gsm0727",
+    "gsm0732",
+    "gsm0802",
+    "gsm0838",
+    "gsm0893"
+  ],
+  "test_ids": [
+    "gsm0138",
+    "gsm0329",
+    "gsm0375",
+    "gsm0377",
+    "gsm0579",
+    "gsm0633",
+    "gsm0677",
+    "gsm0709",
+    "gsm0718",
+    "gsm0837",
+    "gsm0853",
+    "gsm0954",
+    "gsm0975",
+    "gsm1066",
+    "gsm1256",
+    "gsm1287"
+  ],
+  "train_large_only": 1,
+  "test_large_only": 1,
+  "target_large_fraction": 0.25,
+  "threshold": 0.1309937729732637,
+  "test": {
+    "small": {
+      "n": 16,
+      "correct": 2,
+      "accuracy": 0.125,
+      "large_fraction": 0,
+      "mean_selected_latency_ms": 869.4131437532633,
+      "p95_selected_latency_ms": 1248.8633000175469
+    },
+    "large": {
+      "n": 16,
+      "correct": 3,
+      "accuracy": 0.1875,
+      "large_fraction": 1,
+      "mean_selected_latency_ms": 2546.806581252895,
+      "p95_selected_latency_ms": 3290.6100999971386
+    },
+    "rule": {
+      "n": 16,
+      "correct": 2,
+      "accuracy": 0.125,
+      "large_fraction": 0.6875,
+      "mean_selected_latency_ms": 2121.3979750027647,
+      "p95_selected_latency_ms": 3290.6100999971386
+    },
+    "learned": {
+      "n": 16,
+      "correct": 2,
+      "accuracy": 0.125,
+      "large_fraction": 0.375,
+      "mean_selected_latency_ms": 1452.4430374985968,
+      "p95_selected_latency_ms": 3290.6100999971386
+    },
+    "oracle": {
+      "n": 16,
+      "correct": 3,
+      "accuracy": 0.1875,
+      "large_fraction": 0.0625,
+      "mean_selected_latency_ms": 969.586450004499,
+      "p95_selected_latency_ms": 2361.7170000215992
+    }
+  }
+}

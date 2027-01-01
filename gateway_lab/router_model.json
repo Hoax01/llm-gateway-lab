@@ -1,0 +1,52 @@
+{
+  "feature_version": 1,
+  "features": [
+    "bias",
+    "words",
+    "numbers",
+    "sentences",
+    "then",
+    "each",
+    "times",
+    "percent",
+    "compare"
+  ],
+  "weights": [
+    -1.6903225401699775,
+    -0.004983003654950779,
+    0.009784077577800587,
+    -0.11699737948266056,
+    -0.5453768534221878,
+    -0.8640910387366744,
+    1.542184438598129,
+    -0.28705251676662713,
+    -0.3939077755749303
+  ],
+  "threshold": 0.1309937729732637,
+  "training": {
+    "seed": 2027,
+    "steps": 1500,
+    "rate": 0.15,
+    "regularization": 0.05,
+    "positive_weight": 3.0,
+    "target_large_fraction": 0.25,
+    "train_ids": [
+      "gsm0029",
+      "gsm0159",
+      "gsm0166",
+      "gsm0229",
+      "gsm0344",
+      "gsm0384",
+      "gsm0460",
+      "gsm0478",
+      "gsm0534",
+      "gsm0535",
+      "gsm0606",
+      "gsm0727",
+      "gsm0732",
+      "gsm0802",
+      "gsm0838",
+      "gsm0893"
+    ]
+  }
+}

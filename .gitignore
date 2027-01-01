@@ -7,3 +7,7 @@ __pycache__/
 models/
 dist/
 build/
+
+# Locally reconstructed diverse benchmark data
+benchmarks/diverse-cases.jsonl
+results/diverse-paired.jsonl

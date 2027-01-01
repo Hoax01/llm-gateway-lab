@@ -2,7 +2,7 @@
 
 A standalone, provider-independent LLM gateway with a reproducible CPU routing experiment.
 
-The central question is whether a simple prompt router can retain the accuracy of a larger model while reducing latency. The repository includes real local inference, HTTP provider adapters, failure handling, and tests.
+The central question is whether routing can retain the accuracy of a larger model while reducing latency. The repository includes real local inference, HTTP provider adapters, failure handling, and tests.
 
 ## Architecture
 
@@ -16,7 +16,20 @@ Client -> FastAPI -> Gateway -> Rule router -> Small or large provider
 
 The default local models are Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct. The gateway also includes adapters for Ollama, OpenAI, Anthropic and xAI. Cloud adapters are tested with mocked HTTP responses. Live cloud calls require your own credentials and may incur charges.
 
-## Results at a glance
+## Diverse routing results
+
+On 120 held-out questions across math, science and commonsense:
+
+| Strategy | Accuracy | Estimated mean latency |
+|---|---:|---:|
+| Small only | 16.7% | 0.72 s |
+| Large only | 50.0% | 2.32 s |
+| Original rule | 45.8% | 2.20 s |
+| Learned router | 23.3% | 0.97 s |
+
+The learned router improved on small-only but fell well short of large-only and the original rule. Latencies are offline estimates from recorded model times, excluding gateway and HTTP overhead. The learned strategy remains opt-in. See [the full report](results/diverse-routing.json) and [methodology](benchmarks/DIVERSE_ROUTING.md).
+
+## Earlier numeric experiment
 
 ![GSM8K routing comparison](results/routing-gsm8k.svg)
 
@@ -27,6 +40,38 @@ On 32 held-out GSM8K questions with constrained numeric decoding, the small mode
 Three strategies run on the same questions. Small always selects the smaller model, large always selects the larger model, and routed selects the larger model when a prompt exceeds 35 words or contains specified complexity signals.
 
 The benchmark records answer accuracy, mean/median/p95 generation latency, token counts and the large-model fraction. Reports include paired bootstrap accuracy intervals and an oracle upper bound using known answers. Results and individual responses are in [results](results/).
+
+## Learned routing
+
+The optional `learned` strategy uses a logistic classifier trained on prompt features. Its weighted score ranks prompts for potential large-model-only wins. A cutoff chosen on training scores targets a 25% large-model budget. The actual fraction can differ on new data. The existing `routed` strategy remains the API default.
+
+Send `{"prompt":"What is 2 + 2?","strategy":"learned"}` to `POST /generate` to opt in. The classifier runs locally without another model call. The existing cache, retries and fallback still apply.
+
+The current checkpoint uses 240 training questions across GSM8K, ARC-Challenge, and HellaSwag. On 120 test questions it scored 28 correct, compared with 20 for small-only, 60 for large-only, and 55 for the original rule. The learned strategy selected the large model 10.8% of the time. Its estimated mean selected latency was 0.97s, compared with 0.72s for small-only and 2.32s for large-only. It has not demonstrated quality parity with large-only. See [the full report](results/diverse-routing.json).
+
+Rebuild the dataset and collect paired outputs locally before training. The repository includes a verified sample manifest and aggregate report. See [methodology](benchmarks/DIVERSE_ROUTING.md) for source terms and commands.
+
+```powershell
+python -m benchmarks.make_diverse
+python -m benchmarks.collect_diverse --small models/small --large models/large
+python -m benchmarks.train_diverse
+```
+
+For the original 32-question exploratory experiment, rebuild its separate legacy checkpoint and report with
+
+```powershell
+python -m benchmarks.learned_routing
+```
+
+The legacy script uses a fixed, stratified 16/16 split of the 32 GSM8K questions. It fits only on the training split. See [the legacy report](results/learned-routing.json) for IDs and metrics. Only one training example demonstrates a large-only win.
+
+For a fresh inference comparison, install the local dependencies and download the models as described below, then use
+
+```powershell
+python -m benchmarks.run --small models/small --large models/large --cases benchmarks/gsm8k-numeric.jsonl --numeric-only --max-tokens 10 --learned --output results/with-learned-raw.jsonl --summary results/with-learned-summary.json
+```
+
+This reruns inference on all 32 questions. Use separate, newly collected paired training and evaluation sets before drawing conclusions about routing quality. `benchmarks.learned_routing` accepts `--cases`, `--raw`, `--model`, and `--report` paths. To use a custom model in Python, pass `learned_router=LearnedRouter(path)` to `Gateway`.
 
 ## Run the API
 

@@ -4,6 +4,7 @@ from collections import OrderedDict, Counter
 from dataclasses import asdict, dataclass
 
 from .types import Completion, Provider, ProviderError, Request, TransientError
+from .learned_router import LearnedRouter
 
 
 @dataclass
@@ -59,18 +60,24 @@ class Result:
 
 
 class Gateway:
-    def __init__(self, providers: dict[str, Provider], router=None, cache=None, retries=1, rates=None):
+    def __init__(self, providers: dict[str, Provider], router=None, cache=None, retries=1, rates=None, learned_router=None):
         self.providers = providers
         self.router = router or RuleRouter()
+        self.learned_router = learned_router
         self.cache = cache if cache is not None else TTLCache()
         self.retries = retries
         self.rates = rates or {}
         self.metrics = Counter()
 
     async def generate(self, request: Request, strategy="routed", use_cache=True):
-        if strategy not in {"small", "large", "routed"}:
+        if strategy not in {"small", "large", "routed", "learned"}:
             raise ValueError("Unknown strategy")
-        selected = self.router.choose(request.prompt) if strategy == "routed" else strategy
+        if strategy == "learned":
+            if self.learned_router is None:
+                self.learned_router = LearnedRouter()
+            selected = self.learned_router.choose(request.prompt)
+        else:
+            selected = self.router.choose(request.prompt) if strategy == "routed" else strategy
         start = time.perf_counter()
         key = (selected, request)
         cached = self.cache.get(key) if use_cache and request.temperature == 0 else None

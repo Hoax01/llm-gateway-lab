@@ -25,7 +25,7 @@ def correct_reasoning(text, answer):
 
 def summarize(rows):
     report = {}
-    for strategy in ("small", "large", "routed"):
+    for strategy in ("small", "large", "routed", "learned"):
         subset = [r for r in rows if r["strategy"] == strategy]
         if not subset:
             continue
@@ -51,7 +51,8 @@ async def run(args):
     # Warm up both models outside measured requests.
     for strategy in ("small", "large"):
         await gateway.generate(Request("What is 1 + 1? Reply with only the integer.", 16), strategy, False)
-    jobs = [(case, strategy) for case in cases for strategy in ("small", "large", "routed")]
+    strategies = ("small", "large", "routed", "learned") if args.learned else ("small", "large", "routed")
+    jobs = [(case, strategy) for case in cases for strategy in strategies]
     random.Random(17).shuffle(jobs)
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -85,6 +86,7 @@ def main():
     parser.add_argument("--max-tokens", type=int, default=20)
     parser.add_argument("--reasoning", action="store_true")
     parser.add_argument("--numeric-only", action="store_true")
+    parser.add_argument("--learned", action="store_true", help="Also run the bundled learned router")
     asyncio.run(run(parser.parse_args()))
 
 

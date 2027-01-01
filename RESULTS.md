@@ -1,5 +1,39 @@
 # Evaluation results
 
+## Diverse routing experiment
+
+The current learned checkpoint was fitted on 240 questions and evaluated on 60 validation and 120 test questions. Each split contains math, science, and commonsense examples. The test results are
+
+| Strategy | Correct | Accuracy | Large selected | Mean selected latency |
+|---|---:|---:|---:|---:|
+| Small | 20/120 | 16.7% | 0% | 0.72 s |
+| Large | 60/120 | 50.0% | 100% | 2.32 s |
+| Original rule | 55/120 | 45.8% | 90.0% | 2.20 s |
+| Learned | 28/120 | 23.3% | 10.8% | 0.97 s |
+| Oracle | 64/120 | 53.3% | 36.7% | 1.27 s |
+
+The learned router gained 6.7 percentage points over small-only, with a paired bootstrap 95% interval of 2.5 to 11.7 points. It trailed large-only by 26.7 points. Its 25% training-budget cutoff selected only 10.8% of test prompts. It did not preserve large-model quality.
+
+These latencies are offline estimates using the recorded time for the selected model. They exclude routing and HTTP overhead. Both models ran locally on CPU, one model at a time. Math uses constrained integer decoding and the other tasks use one constrained A–D token. Results are specific to this task format and model pair. The oracle uses labels and cannot be deployed.
+
+The [full report](results/diverse-routing.json) includes validation, per-domain test results, and paired intervals. The [sample manifest](benchmarks/diverse-manifest.jsonl) identifies the examples. Rebuild the dataset and collect outputs locally using the [methodology](benchmarks/DIVERSE_ROUTING.md).
+
+## Learned router experiment
+
+The earlier logistic router was trained on 16 of the 32 recorded GSM8K numeric questions using a fixed stratified split (seed 2027). One training example was a large-only win. The other 16 questions form the evaluation split.
+
+| Strategy | Correct | Large selected | Mean selected latency |
+|---|---:|---:|---:|
+| Small | 2/16 | 0% | 0.869 s |
+| Large | 3/16 | 100% | 2.547 s |
+| Rule | 2/16 | 68.75% | 2.121 s |
+| Learned | 2/16 | 37.5% | 1.452 s |
+| Oracle | 3/16 | 6.25% | 0.970 s |
+
+The learned router selected the large model for 6 of 16 evaluation questions. Its cutoff targets 25% large-model use on the training split. These are offline estimates using the recorded output and latency for each selected model. They exclude routing and HTTP overhead. The oracle uses known answers and is unattainable at inference time. The small sample and prior inspection of the overall benchmark make this exploratory. No accuracy-preserving advantage over large-only has been established.
+
+See [the reproducible report](results/learned-routing.json) and `python -m benchmarks.learned_routing`.
+
 ## Main experiment
 
 The numeric GSM8K sample contains 32 questions, drawn with a fixed seed from the test split after excluding the 40-question short-answer pilot. The source is [OpenAI's grade-school-math dataset](https://github.com/openai/grade-school-math) at revision `3101c7d5072418e28b9008a6636bde82a006892c`. Questions and integer labels are included in the repository.

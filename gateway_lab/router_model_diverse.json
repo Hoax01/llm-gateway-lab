@@ -1,0 +1,35 @@
+{
+  "feature_version": 1,
+  "features": [
+    "bias",
+    "words",
+    "numbers",
+    "sentences",
+    "then",
+    "each",
+    "times",
+    "percent",
+    "compare"
+  ],
+  "weights": [
+    -0.3696560837893046,
+    0.14330702020002842,
+    -0.39377815313214515,
+    0.5866269097363057,
+    0.05241766791260517,
+    -0.24835197940612425,
+    -0.4588195485674149,
+    -0.07158386095314116,
+    -0.27409982348079615
+  ],
+  "threshold": 0.6596553459884088,
+  "training": {
+    "target_large_fraction": 0.25,
+    "steps": 1500,
+    "rate": 0.15,
+    "regularization": 0.05,
+    "positive_weight": 3,
+    "train_n": 240,
+    "cases_sha256": "8594b70f3c63ac40e907c85685de6f26ea9af2523ddcc2e756e5b4eca44126bc"
+  }
+}

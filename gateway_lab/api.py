@@ -12,7 +12,7 @@ class GenerateInput(BaseModel):
     prompt: str = Field(min_length=1, max_length=12000)
     max_tokens: int = Field(default=64, ge=1, le=512)
     temperature: float = Field(default=0, ge=0, le=2)
-    strategy: str = Field(default="routed", pattern="^(small|large|routed)$")
+    strategy: str = Field(default="routed", pattern="^(small|large|routed|learned)$")
     use_cache: bool = True
 
 
